@@ -3,9 +3,29 @@ import './globals.css'
 import { AuthProvider } from '@/lib/auth'
 import { Toaster } from 'react-hot-toast'
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://enterprise-nexus-delta.vercel.app'
+const siteTitle = 'Enterprise NeXus — Multi-Agent AI OS'
+const siteDescription = 'Unified AI-powered business automation platform'
+
 export const metadata: Metadata = {
-  title: 'Enterprise NeXus — Multi-Agent AI OS',
-  description: 'Unified AI-powered business automation platform',
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  // Link previews (LinkedIn, Facebook, X, WhatsApp) read these tags.
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Enterprise NeXus',
+    title: siteTitle,
+    description: siteDescription,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Enterprise NeXus logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: siteTitle,
+    description: siteDescription,
+    images: ['/og-image.png'],
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
