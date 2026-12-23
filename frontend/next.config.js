@@ -3,9 +3,11 @@ const nextConfig = {
   images: {
     domains: ['lh3.googleusercontent.com'],
   },
-  // Browser requests stay on the Vercel origin. This makes httpOnly session
-  // cookies first-party instead of relying on Vercel -> Render third-party
-  // cookies, which many browsers block.
+  // Keep API calls on the Vercel origin so the httpOnly session cookie stays
+  // first-party, then let Vercel's rewrite proxy the request to Render. This
+  // avoids routing cold-starting Render requests through a time-limited
+  // serverless function. Auth uses one session cookie, so the rewrite can
+  // forward it without the old multi-cookie limitation.
   async rewrites() {
     const backendOrigin = (process.env.BACKEND_API_ORIGIN || 'https://enterprise-nexus-backend.onrender.com').replace(/\/$/, '')
     return [

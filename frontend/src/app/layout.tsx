@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
-  icons: { icon: '/favicon.ico' },
   // Link previews (LinkedIn, Facebook, X, WhatsApp) read these tags.
   openGraph: {
     type: 'website',
@@ -26,6 +25,14 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     images: ['/og-image.png'],
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: '/icon-192.png',
   },
 }
 
